@@ -84,7 +84,6 @@ export const VILLA_CONFIG = {
     highlights: [
       'Just a 1.5-hour drive to the airport',
       'Peaceful tropical setting just off Kunigal Bypass, Hassan Highway',
-      'Easy drive access with complimentary private gated parking on site',
     ],
   },
   story: {
