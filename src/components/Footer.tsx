@@ -228,10 +228,88 @@ export default function Footer() {
               © {year} {VILLA_CONFIG.brand.name}. All rights reserved.
             </Typography>
           </Grid>
+
           <Grid size={{ xs: 12, sm: 'auto' }}>
-            <Typography variant="caption" sx={{ color: 'rgba(250, 247, 242, 0.5)' }}>
-              Crafted for slow living · Direct host reservations
-            </Typography>
+            <Box
+              component="a"
+              href="https://primecodetech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                textDecoration: 'none',
+                color: 'rgba(250, 247, 242, 0.56)',
+                transition: 'color 220ms ease',
+                '&:hover': {
+                  color: '#FAF7F2',
+                },
+                '&:hover .pc-mark-accent': {
+                  stroke: '#D98970',
+                },
+              }}
+            >
+              <Typography
+                variant="caption"
+                component="span"
+                sx={{ color: 'inherit', letterSpacing: '0.03em' }}
+              >
+                Engineered by{' '}
+                <Box component="span" sx={{ fontWeight: 600, color: 'inherit' }}>
+                  PrimeCode Tech
+                </Box>
+              </Typography>
+              <Box
+                component="svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                sx={{ display: 'block', flexShrink: 0 }}
+              >
+                <rect
+                  x="1.5"
+                  y="1.5"
+                  width="21"
+                  height="21"
+                  rx="5"
+                  stroke="rgba(250, 247, 242, 0.28)"
+                  strokeWidth="1.25"
+                />
+                <path
+                  d="M7.25 16.5V7.5H10.6C11.95 7.5 12.8 8.3 12.8 9.55C12.8 10.8 11.95 11.6 10.6 11.6H7.25"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  className="pc-mark-accent"
+                  d="M17.2 9.2C16.55 8.15 15.5 7.5 14.3 7.5"
+                  stroke="#C86D51"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  className="pc-mark-accent"
+                  d="M17.2 14.8C16.55 15.85 15.5 16.5 14.3 16.5"
+                  stroke="#C86D51"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="14.9"
+                  y1="10.2"
+                  x2="13.7"
+                  y2="13.8"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                  strokeLinecap="round"
+                />
+              </Box>
+            </Box>
           </Grid>
         </Grid>
       </Container>
