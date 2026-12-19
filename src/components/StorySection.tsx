@@ -36,7 +36,7 @@ export default function StorySection() {
     if (paused || storyPhotos.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % storyPhotos.length);
-    }, 3000);
+    }, 2000);
     return () => window.clearInterval(timer);
   }, [paused, storyPhotos.length]);
 
@@ -108,7 +108,7 @@ export default function StorySection() {
                       objectPosition: 'center',
                       opacity: idx === activeIndex ? 1 : 0,
                       transform: idx === activeIndex ? 'scale(1)' : 'scale(1.03)',
-                      transition: 'opacity 750ms ease, transform 1200ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      transition: 'opacity 600ms ease, transform 1000ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   />
                 ))}

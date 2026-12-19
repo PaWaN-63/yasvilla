@@ -127,6 +127,9 @@ export default function Navbar() {
                         fontWeight: 600,
                         letterSpacing: '0.02em',
                         lineHeight: 0.95,
+                        color: scrolled ? 'primary.main' : '#FAF7F2',
+                        textShadow: scrolled ? 'none' : '0 1px 12px rgba(22, 17, 13, 0.38)',
+                        transition: 'color 260ms ease, text-shadow 260ms ease',
                       }}
                     >
                       {VILLA_CONFIG.brand.name}
