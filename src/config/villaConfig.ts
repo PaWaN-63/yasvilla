@@ -62,7 +62,7 @@ export const VILLA_CONFIG = {
     },
   ] as HostContact[],
   contact: {
-    hostName: 'Bhumika & Girish',
+    hostName: 'Girish & Bhumika',
     phoneDisplay: '+91 70224 90755',
     phoneHref: 'tel:+917022490755',
     whatsappNumber: '917022490755', // default primary WhatsApp (Bhumika)

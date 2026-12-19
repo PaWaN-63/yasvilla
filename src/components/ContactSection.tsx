@@ -19,6 +19,7 @@ import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import hostsPhoto from '../assets/hosts-girish-bhumika.jpg';
 import { VILLA_CONFIG, buildWhatsAppUrl } from '../config/villaConfig';
 
 interface InquiryFormState {
@@ -179,35 +180,70 @@ export default function ContactSection() {
                   border: '1px solid rgba(74, 55, 40, 0.1)',
                 }}
               >
+                {/* Meet the Hosts Header with Portrait */}
                 <Box
                   sx={{
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 1,
-                    mb: 1,
-                    flexWrap: 'wrap',
+                    gap: { xs: 2, sm: 2.25 },
+                    mb: 3,
                   }}
                 >
-                  <Typography variant="overline">Speak With The Hosts</Typography>
-                  <Chip
-                    size="small"
-                    label={VILLA_CONFIG.brand.bookingStatus}
+                  <Box
                     sx={{
-                      backgroundColor: 'rgba(74, 99, 78, 0.14)',
-                      color: 'secondary.dark',
-                      fontWeight: 600,
-                      fontSize: '0.7rem',
-                      letterSpacing: '0.04em',
+                      width: { xs: 84, sm: 92 },
+                      height: { xs: 84, sm: 92 },
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      flexShrink: 0,
+                      border: '2.5px solid #F1ECE4',
+                      boxShadow: '0 8px 22px rgba(47, 34, 24, 0.14)',
+                      backgroundColor: '#E4DCCE',
                     }}
-                  />
+                  >
+                    <Box
+                      component="img"
+                      src={hostsPhoto}
+                      alt="Girish and Bhumika, hosts of YasVilla"
+                      loading="lazy"
+                      sx={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 25%',
+                        display: 'block',
+                      }}
+                    />
+                  </Box>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography variant="overline" sx={{ display: 'block', lineHeight: 1.2, mb: 0.5 }}>
+                      Meet Your Hosts
+                    </Typography>
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        color: 'primary.main',
+                        fontSize: { xs: '1.55rem', sm: '1.75rem' },
+                        lineHeight: 1.15,
+                        mb: 1,
+                      }}
+                    >
+                      {VILLA_CONFIG.contact.hostName}
+                    </Typography>
+                    <Chip
+                      size="small"
+                      label={VILLA_CONFIG.brand.bookingStatus}
+                      sx={{
+                        backgroundColor: 'rgba(74, 99, 78, 0.14)',
+                        color: 'secondary.dark',
+                        fontWeight: 600,
+                        fontSize: '0.68rem',
+                        letterSpacing: '0.04em',
+                        height: 24,
+                      }}
+                    />
+                  </Box>
                 </Box>
-                <Typography
-                  variant="h4"
-                  sx={{ color: 'primary.main', fontSize: '1.75rem', mb: 2.5 }}
-                >
-                  {VILLA_CONFIG.contact.hostName}
-                </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.25 }}>
                   {/* Both Hosts: Bhumika & Girish */}
