@@ -27,8 +27,8 @@ export default function Footer() {
       sx={{
         backgroundColor: '#231C16',
         color: '#FAF7F2',
-        pt: { xs: 8, md: 10 },
-        pb: { xs: 12, sm: 5 }, // extra bottom padding on mobile for sticky action bar
+        pt: { xs: 7, md: 8 },
+        pb: { xs: 11, sm: 3.5 }, // extra bottom padding on mobile for sticky action bar
       }}
     >
       <Container maxWidth="lg">
@@ -220,11 +220,17 @@ export default function Footer() {
           </Grid>
         </Grid>
 
-        <Divider sx={{ borderColor: 'rgba(250, 247, 242, 0.1)', my: { xs: 4, md: 5 } }} />
+        <Divider sx={{ borderColor: 'rgba(250, 247, 242, 0.1)', mt: { xs: 4, md: 5 }, mb: { xs: 2.5, md: 3 } }} />
 
-        <Grid container spacing={2} justifyContent="space-between" alignItems="center">
+        <Grid container spacing={1.5} justifyContent="space-between" alignItems="center">
           <Grid size={{ xs: 12, sm: 'auto' }}>
-            <Typography variant="caption" sx={{ color: 'rgba(250, 247, 242, 0.5)' }}>
+            <Typography
+              variant="caption"
+              sx={{
+                color: 'rgba(250, 247, 242, 0.52)',
+                whiteSpace: 'nowrap',
+              }}
+            >
               © {year} {VILLA_CONFIG.brand.name}. All rights reserved.
             </Typography>
           </Grid>
@@ -238,9 +244,11 @@ export default function Footer() {
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 1,
+                gap: 0.9,
                 textDecoration: 'none',
-                color: 'rgba(250, 247, 242, 0.56)',
+                color: 'rgba(250, 247, 242, 0.58)',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 transition: 'color 220ms ease',
                 '&:hover': {
                   color: '#FAF7F2',
@@ -253,21 +261,20 @@ export default function Footer() {
               <Typography
                 variant="caption"
                 component="span"
-                sx={{ color: 'inherit', letterSpacing: '0.03em' }}
+                sx={{ color: 'inherit', letterSpacing: '0.03em', whiteSpace: 'nowrap', lineHeight: 1 }}
               >
                 Engineered by{' '}
                 <Box component="span" sx={{ fontWeight: 600, color: 'inherit' }}>
                   PrimeCode Tech
                 </Box>
               </Typography>
-              <Box
-                component="svg"
-                width="20"
-                height="20"
+              <svg
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
-                sx={{ display: 'block', flexShrink: 0 }}
+                style={{ width: 18, height: 18, minWidth: 18, minHeight: 18, display: 'block', flexShrink: 0 }}
               >
                 <rect
                   x="1.5"
@@ -275,13 +282,13 @@ export default function Footer() {
                   width="21"
                   height="21"
                   rx="5"
-                  stroke="rgba(250, 247, 242, 0.28)"
-                  strokeWidth="1.25"
+                  stroke="rgba(250, 247, 242, 0.34)"
+                  strokeWidth="1.5"
                 />
                 <path
                   d="M7.25 16.5V7.5H10.6C11.95 7.5 12.8 8.3 12.8 9.55C12.8 10.8 11.95 11.6 10.6 11.6H7.25"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="1.65"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -289,14 +296,14 @@ export default function Footer() {
                   className="pc-mark-accent"
                   d="M17.2 9.2C16.55 8.15 15.5 7.5 14.3 7.5"
                   stroke="#C86D51"
-                  strokeWidth="1.5"
+                  strokeWidth="1.65"
                   strokeLinecap="round"
                 />
                 <path
                   className="pc-mark-accent"
                   d="M17.2 14.8C16.55 15.85 15.5 16.5 14.3 16.5"
                   stroke="#C86D51"
-                  strokeWidth="1.5"
+                  strokeWidth="1.65"
                   strokeLinecap="round"
                 />
                 <line
@@ -305,10 +312,10 @@ export default function Footer() {
                   x2="13.7"
                   y2="13.8"
                   stroke="currentColor"
-                  strokeWidth="1.35"
+                  strokeWidth="1.45"
                   strokeLinecap="round"
                 />
-              </Box>
+              </svg>
             </Box>
           </Grid>
         </Grid>
