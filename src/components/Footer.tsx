@@ -1,0 +1,240 @@
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Divider from '@mui/material/Divider';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import InstagramIcon from '@mui/icons-material/Instagram';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import VillaLogo from './VillaLogo';
+import { VILLA_CONFIG, buildWhatsAppUrl } from '../config/villaConfig';
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  const handleScroll = (href: string) => {
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <Box
+      component="footer"
+      sx={{
+        backgroundColor: '#231C16',
+        color: '#FAF7F2',
+        pt: { xs: 8, md: 10 },
+        pb: { xs: 12, sm: 5 }, // extra bottom padding on mobile for sticky action bar
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={{ xs: 4, md: 6 }}>
+          {/* Brand Column */}
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2.5 }}>
+              <VillaLogo size={68} borderColor="rgba(250, 247, 242, 0.35)" elevation />
+              <Box>
+                <Typography
+                  sx={{
+                    fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    fontSize: '2.1rem',
+                    fontWeight: 600,
+                    color: '#FAF7F2',
+                    lineHeight: 0.98,
+                  }}
+                >
+                  {VILLA_CONFIG.brand.name}
+                  <Box component="span" sx={{ color: '#C86D51', ml: 0.3 }}>
+                    .
+                  </Box>
+                </Typography>
+                <Typography
+                  variant="overline"
+                  sx={{
+                    display: 'block',
+                    color: 'rgba(250, 247, 242, 0.7)',
+                    fontSize: '0.66rem',
+                    letterSpacing: '0.18em',
+                    mt: 0.5,
+                  }}
+                >
+                  {VILLA_CONFIG.brand.stayType} · {VILLA_CONFIG.brand.bookingStatus}
+                </Typography>
+              </Box>
+            </Box>
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'rgba(250, 247, 242, 0.68)',
+                maxWidth: 380,
+                lineHeight: 1.8,
+                mb: 2.25,
+              }}
+            >
+              {VILLA_CONFIG.brand.footerNote}
+            </Typography>
+            <Box
+              component="a"
+              href={VILLA_CONFIG.location.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'flex-start',
+                gap: 1,
+                color: 'rgba(250, 247, 242, 0.65)',
+                textDecoration: 'none',
+                fontSize: '0.82rem',
+                '&:hover': { color: '#FAF7F2' },
+              }}
+            >
+              <LocationOnOutlinedIcon sx={{ fontSize: 18, color: '#C86D51', mt: 0.15 }} />
+              <Box>
+                {VILLA_CONFIG.location.addressLine1}{' '}
+                {VILLA_CONFIG.location.addressLine2}
+              </Box>
+            </Box>
+          </Grid>
+
+          {/* Explore Links */}
+          <Grid size={{ xs: 6, md: 3 }}>
+            <Typography
+              variant="overline"
+              sx={{ color: '#C86D51', display: 'block', mb: 2, letterSpacing: '0.2em' }}
+            >
+              Explore
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+              {VILLA_CONFIG.navLinks.map((link) => (
+                <Typography
+                  key={link.href}
+                  component="a"
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleScroll(link.href);
+                  }}
+                  variant="body2"
+                  sx={{
+                    color: 'rgba(250, 247, 242, 0.74)',
+                    textDecoration: 'none',
+                    transition: 'color 200ms ease',
+                    '&:hover': { color: '#FAF7F2' },
+                  }}
+                >
+                  {link.label}
+                </Typography>
+              ))}
+            </Box>
+          </Grid>
+
+          {/* Direct Connect */}
+          <Grid size={{ xs: 6, md: 4 }}>
+            <Typography
+              variant="overline"
+              sx={{ color: '#C86D51', display: 'block', mb: 2, letterSpacing: '0.2em' }}
+            >
+              Connect
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+              {VILLA_CONFIG.hosts.map((host) => (
+                <Box
+                  key={host.name}
+                  component="a"
+                  href={host.phoneHref}
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 1.25,
+                    color: 'rgba(250, 247, 242, 0.74)',
+                    textDecoration: 'none',
+                    fontSize: '0.88rem',
+                    '&:hover': { color: '#FAF7F2' },
+                  }}
+                >
+                  <PhoneOutlinedIcon sx={{ fontSize: 18, color: '#C86D51' }} />
+                  {host.name}: {host.phoneDisplay}
+                </Box>
+              ))}
+
+              <Box
+                component="a"
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 1.25,
+                  color: 'rgba(250, 247, 242, 0.74)',
+                  textDecoration: 'none',
+                  fontSize: '0.88rem',
+                  '&:hover': { color: '#FAF7F2' },
+                }}
+              >
+                <WhatsAppIcon sx={{ fontSize: 18, color: '#6B856F' }} />
+                WhatsApp Booking
+              </Box>
+
+              <Box
+                component="a"
+                href={`mailto:${VILLA_CONFIG.contact.email}`}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 1.25,
+                  color: 'rgba(250, 247, 242, 0.74)',
+                  textDecoration: 'none',
+                  fontSize: '0.88rem',
+                  wordBreak: 'break-word',
+                  '&:hover': { color: '#FAF7F2' },
+                }}
+              >
+                <EmailOutlinedIcon sx={{ fontSize: 18, color: '#C86D51' }} />
+                {VILLA_CONFIG.contact.email}
+              </Box>
+
+              <Box
+                component="a"
+                href={VILLA_CONFIG.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 1.25,
+                  color: 'rgba(250, 247, 242, 0.74)',
+                  textDecoration: 'none',
+                  fontSize: '0.88rem',
+                  '&:hover': { color: '#FAF7F2' },
+                }}
+              >
+                <InstagramIcon sx={{ fontSize: 18, color: '#C86D51' }} />
+                {VILLA_CONFIG.contact.instagramHandle}
+              </Box>
+            </Box>
+          </Grid>
+        </Grid>
+
+        <Divider sx={{ borderColor: 'rgba(250, 247, 242, 0.1)', my: { xs: 4, md: 5 } }} />
+
+        <Grid container spacing={2} justifyContent="space-between" alignItems="center">
+          <Grid size={{ xs: 12, sm: 'auto' }}>
+            <Typography variant="caption" sx={{ color: 'rgba(250, 247, 242, 0.5)' }}>
+              © {year} {VILLA_CONFIG.brand.name}. All rights reserved.
+            </Typography>
+          </Grid>
+          <Grid size={{ xs: 12, sm: 'auto' }}>
+            <Typography variant="caption" sx={{ color: 'rgba(250, 247, 242, 0.5)' }}>
+              Crafted for slow living · Direct host reservations
+            </Typography>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
+  );
+}
