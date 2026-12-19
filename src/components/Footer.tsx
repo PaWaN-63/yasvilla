@@ -263,7 +263,7 @@ export default function Footer() {
                 component="span"
                 sx={{ color: 'inherit', letterSpacing: '0.03em', whiteSpace: 'nowrap', lineHeight: 1 }}
               >
-                Engineered by{' '}
+                Designed by{' '}
                 <Box component="span" sx={{ fontWeight: 600, color: 'inherit' }}>
                   PrimeCode Tech
                 </Box>
